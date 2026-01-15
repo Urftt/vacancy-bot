@@ -205,3 +205,8 @@ cython_debug/
 marimo/_static/
 marimo/_lsp/
 __marimo__/
+
+# Vacancy Bot specific
+config.yaml          # Contains personal settings
+data/                # Database and runtime data
+logs/                # Log files

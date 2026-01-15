@@ -1,0 +1,115 @@
+# Vacancy Bot Configuration
+# =========================
+# Copy this file to config.yaml and customize as needed.
+# Most settings have sensible defaults - you only need to override what you want to change.
+
+# Job filtering settings
+filters:
+  # Job titles must contain one of these patterns (case-insensitive)
+  title_patterns:
+    - "data scientist"
+    - "machine learning"
+    - "ml engineer"
+    - "applied scientist"
+    - "mlops"
+
+  # Exclude fully remote positions (we want Netherlands-based jobs)
+  exclude_remote: true
+
+  # Exclude jobs with these patterns in the title
+  exclude_patterns:
+    - "intern"
+    - "junior"
+    - "student"
+
+  # Only include jobs located in the Netherlands
+  require_netherlands: true
+
+# Scraping behavior
+scraping:
+  # Timeout for each HTTP request (seconds)
+  request_timeout: 30
+
+  # Delay between requests to be polite to servers (seconds)
+  delay_between_requests: 1.0
+
+  # How many times to retry failed requests
+  max_retries: 3
+
+  # Identify yourself - good practice for web scraping
+  user_agent: "VacancyBot/0.1 (personal job search)"
+
+# Logging
+logging:
+  # Log level: DEBUG, INFO, WARNING, ERROR
+  level: INFO
+
+  # Log file path (set to null for console only)
+  log_file: logs/vacancy_bot.log
+
+# Where to store the database
+data_dir: data
+
+# Companies to scrape
+# ------------------
+# If you don't specify companies, the default list (Adyen, Optiver, etc.) is used.
+# Uncomment and modify to customize:
+
+# companies:
+#   # Dutch HQ companies (Greenhouse ATS)
+#   - name: "Adyen"
+#     scraper_type: greenhouse
+#     board_id: adyen
+#
+#   - name: "Bitvavo"
+#     scraper_type: greenhouse
+#     board_id: bitvavo
+#
+#   - name: "Catawiki"
+#     scraper_type: greenhouse
+#     board_id: catawiki
+#
+#   - name: "Flow Traders"
+#     scraper_type: greenhouse
+#     board_id: flowtraders
+#
+#   - name: "IMC Trading"
+#     scraper_type: greenhouse
+#     board_id: imc
+#
+#   - name: "Optiver"
+#     scraper_type: greenhouse
+#     board_id: optiver
+#
+#   # Amsterdam office companies
+#   - name: "Radix Trading"
+#     scraper_type: greenhouse
+#     board_id: radixexperienced
+#
+#   - name: "Databricks"
+#     scraper_type: greenhouse
+#     board_id: databricks
+#
+#   - name: "Stripe"
+#     scraper_type: greenhouse
+#     board_id: stripe
+#
+#   - name: "Miro"
+#     scraper_type: greenhouse
+#     board_id: miro
+#
+#   # You can disable a company without removing it:
+#   - name: "Some Company"
+#     scraper_type: greenhouse
+#     board_id: somecompany
+#     enabled: false
+
+# Future: Email notifications (not yet implemented)
+# email:
+#   smtp_host: smtp.gmail.com
+#   smtp_port: 587
+#   smtp_user: ${SMTP_USER}          # From environment variable
+#   smtp_password: ${SMTP_PASSWORD}  # From environment variable
+#   from_address: vacancy-bot@example.com
+#   to_addresses:
+#     - your-email@example.com
